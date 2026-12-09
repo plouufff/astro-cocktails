@@ -1,20 +1,20 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-interface Props {
-  cocktail: CollectionEntry<'cocktails'>;
-}
-
+import type { CocktailType} from '../types/Cocktail.ts';
 import Title1 from "./Title1.astro";
 import Title2 from "./Title2.astro";
+
+interface Props {
+  cocktail: CocktailType;
+}
 
 const { cocktail } = Astro.props;
 ---
 <article class="bg-base border border-base-light flex flex-col gap-4 md:gap-8 grid grid-cols-2 p-4 md:p-8 rounded-xl">
-  <Title1 class="capitalize col-span-2 my-2 md:my-4 text-white">{cocktail.data.name}</Title1>
+  <Title1 class="capitalize col-span-2 my-2 md:my-4 text-white">{cocktail.name}</Title1>
   <section class="col-span-2 md:col-span-1 p-4">
     <Title2 class="mb-4 text-secondary uppercase">Ingrédients</Title2>
       <ul class="flex flex-col gap-2 list-inside pl-3 text-white">
-      {cocktail.data.ingredients.map((ingredient) => (
+      {cocktail.ingredients.map((ingredient) => (
       <li class="border-b border-dashed border-base-light flex gap-2 md:gap-4 justify-between pb-2">
         <span>{ingredient.name}</span>
         <span class="text-right">{ingredient.quantity} {ingredient.measure}</span>
@@ -25,7 +25,7 @@ const { cocktail } = Astro.props;
   <section class="col-span-2 md:col-span-1 p-4">
     <Title2 class="mb-4 text-secondary uppercase">Recette</Title2>
     <ol class="flex flex-col gap-2 md:gap-4 list-inside text-white">
-      {cocktail.data.recipeSteps.map((step) => <li class="pl-2 relative">{step}</li>)}
+      {cocktail.recipeSteps.map((step) => <li class="pl-2 relative">{step}</li>)}
     </ol>
   </section>
 </article>

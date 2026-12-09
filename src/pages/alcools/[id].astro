@@ -29,5 +29,5 @@ for (const element of data) {
 }
 ---
 <Layout>
-  <CocktailsList cocktails={cocktails} />
+  <CocktailsList cocktails={cocktails.map((cocktail) => cocktail.data)} />
 </Layout>
