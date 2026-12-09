@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 
 import Layout from "../layouts/Layout.astro";
 import CocktailDetailsCard from '../components/CocktailDetailsCard.astro';
+import CocktailsList from '../components/CocktailsList.astro';
+import Title2 from '../components/Title2.astro';
 
 export async function getStaticPaths() {
   const cocktails = await getCollection('cocktails');
@@ -16,5 +18,19 @@ export async function getStaticPaths() {
 const { cocktail } = Astro.props;
 ---
 <Layout>
-  <CocktailDetailsCard cocktail={cocktail}/>
+  <CocktailDetailsCard cocktail={cocktail.data}/>
+  {cocktail.data.variants && cocktail.data.variants.length > 0 ?
+    <>
+      <hr/>
+      <Title2 class="mb-4 text-white text-2xl! md:text-3xl! lg:text-4xl!">Cocktails similaires</Title2>
+      <CocktailsList cocktails={cocktail.data.variants}/>
+    </> : <></>
+  }
 </Layout>
+
+<style>
+  hr {
+    border-top: 5px dotted var(--color-primary);
+    margin: 2rem 0;
+  }
+</style>

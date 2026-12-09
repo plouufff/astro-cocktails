@@ -1,16 +1,16 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-interface Props {
-  cocktails: CollectionEntry<'cocktails'>[];
-}
-
+import type { CocktailType, CocktailVariantType } from "../types/Cocktail";
 import CocktailCard from "./CocktailCard.astro";
+
+interface Props {
+  cocktails: (CocktailType | CocktailVariantType)[];
+}
 
 const { cocktails } = Astro.props;
 
 cocktails.sort((a, b) => {
-  const nameA = a.data.name.toLocaleLowerCase();
-  const nameB = b.data.name.toLocaleLowerCase();
+  const nameA = a.name.toLocaleLowerCase();
+  const nameB = b.name.toLocaleLowerCase();
 
   if (nameA === nameB) {
     return 0;
@@ -20,5 +20,5 @@ cocktails.sort((a, b) => {
 });
 ---
 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-6">
-  {cocktails.map((cocktail) => <CocktailCard cocktail={cocktail}/>)}
+  {cocktails.map((cocktail) => <CocktailCard cocktail={cocktail} />)}
 </div>

@@ -1,6 +1,8 @@
 import { defineCollection } from "astro:content";
-import { z } from "astro/zod";
 import { API_URL } from "astro:env/client";
+
+import { AlcoholSchema } from './types/Alcohol.ts';
+import { CocktailSchema } from './types/Cocktail.ts';
 
 const alcohols = defineCollection({
   loader: async () => {
@@ -13,11 +15,7 @@ const alcohols = defineCollection({
       slug: ingredient.slug,
     }));
   },
-  schema: z.strictObject({
-    id: z.string(),
-    name: z.string(),
-    slug: z.string(),
-  }),
+  schema: AlcoholSchema
 });
 
 const cocktails = defineCollection({
@@ -40,19 +38,8 @@ const cocktails = defineCollection({
       };
     });
   },
-  schema: z.strictObject({
-    id: z.string(),
-    ingredients: z.array(
-      z.strictObject({
-        measure: z.string().nullable(),
-        name: z.string(),
-        quantity: z.number(),
-      }),
-    ),
-    name: z.string(),
-    recipeSteps: z.array(z.string()),
-    slug: z.string(),
-  }),
+  schema: CocktailSchema,
 });
+
 
 export const collections = { alcohols, cocktails };
