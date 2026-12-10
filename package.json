@@ -23,9 +23,9 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/node": "11.1.13",
+    "@astrojs/node": "11.1.14",
     "@tailwindcss/vite": "4.3.3",
-    "astro": "7.4.12",
+    "astro": "7.4.13",
     "tailwindcss": "4.3.3"
   },
   "devDependencies": {
